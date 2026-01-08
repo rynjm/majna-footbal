@@ -4,7 +4,7 @@ import { getPosts, savePost } from '@/lib/db';
 
 
 export async function GET() {
-    const posts = getPosts();
+    const posts = await getPosts();
 
     // Sort by date/time (soonest first)
     const sortedPosts = posts.sort((a, b) => {
@@ -51,7 +51,7 @@ export async function POST(request) {
             createdAt: new Date().toISOString()
         };
 
-        savePost(newPost);
+        await savePost(newPost);
 
         return NextResponse.json(newPost);
     } catch (error) {

@@ -10,7 +10,7 @@ export async function POST(request) {
             return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
         }
 
-        const posts = getPosts();
+        const posts = await getPosts();
         const post = posts.find(p => p.id === id);
 
         if (!post) {
@@ -22,7 +22,7 @@ export async function POST(request) {
         // but here we just blindly increment/decrement based on client request.
         post.votes = (post.votes || 0) + (type === 'up' ? 1 : -1);
 
-        updatePost(post);
+        await updatePost(post);
 
         return NextResponse.json(post);
     } catch (error) {
